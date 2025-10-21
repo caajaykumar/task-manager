@@ -110,3 +110,81 @@ The frontend will run on `http://localhost:3000`
 
 
 
+## Status Logic
+
+- **In Progress**: Current date is between creation date and deadline, status is TODO
+- **Done**: Task is marked as DONE and deadline hasn't passed
+- **Achieved**: Task is marked as DONE and deadline has passed
+- **Failed**: Task is TODO and deadline has passed
+
+## Usage
+
+1. **Add Task**: Click the "ADD TASK" button, fill in the form, optionally upload a PDF, and submit
+2. **View Tasks**: All tasks are displayed in a table with their status
+3. **Edit Task**: Click the edit icon to modify task details
+4. **Mark as Done**: Click the checkmark icon to mark a task as completed
+5. **Download File**: Click the download icon if a file is attached
+6. **Delete Task**: Click the delete icon and confirm to remove a task
+
+## Environment Variables
+
+### Backend (.env)
+
+
+
+## Troubleshooting
+
+### Backend Issues
+- **MongoDB Connection Error**: Ensure MongoDB is running
+- **Port Already in Use**: Change the PORT in `.env` file
+- **Module Not Found**: Run `npm install` in the backend folder
+
+### Frontend Issues
+- **API Connection Error**: Verify backend is running on port 8082
+- **Component Import Error**: Check all components have `export default`
+- **CORS Error**: Ensure CORS is enabled in backend
+
+## Features in Detail
+
+### File Upload
+- Only PDF files are allowed (5MB maximum)
+- Files are stored as Buffer in MongoDB
+- Upload is optional when creating/editing tasks
+
+### Form Validation
+- Title, Description, and Deadline are required fields
+- File type validation for PDFs
+- Real-time error messages
+
+### UI/UX
+- Responsive design with Material-UI
+- Color-coded status chips (yellow, green, red)
+- Loading states during API calls
+- Success/error notifications
+- Confirmation dialogs for destructive actions
+
+## Future Enhancements
+
+- [ ] User authentication and authorization
+- [ ] Task categories/tags
+- [ ] Search and filter functionality
+- [ ] Sorting by different columns
+- [ ] Task priority levels
+- [ ] Email notifications for deadlines
+- [ ] Dark mode support
+- [ ] Export tasks to CSV/PDF
+
+## License
+
+MIT License
+
+## Author
+
+Created as part of a MERN stack assignment
+
+## Contact
+
+For any questions or issues, please open an issue in the repository.
+
+
+
